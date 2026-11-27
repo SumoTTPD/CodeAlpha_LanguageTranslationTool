@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lingua · Language Translation Tool</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-swap" viewBox="0 0 24 24"><path d="M7 7h12m0 0-3-3m3 3-3 3M17 17H5m0 0 3-3m-3 3 3 3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 5 5 9-10" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M5 9v6h4l5 4V5L9 9H5Zm12 0a4 4 0 0 1 0 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-stop" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2" fill="currentColor"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+</svg>
+
+<header class="nav">
+  <div class="wrap nav-in">
+    <div class="logo"><span class="logo-mark"><svg><use href="#i-globe"/></svg></span>Lingua</div>
+    <span class="pill">{{ language_count }} languages</span>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <h1>Translate text, instantly.</h1>
+    <p>Type or paste text, pick a language, and read or listen to the result.</p>
+  </section>
+
+  <section class="card">
+    <div class="toolbar">
+      <div class="side" id="src-side">
+        <div class="chips" id="src-chips"></div>
+        <div class="more"><button class="chip more-btn" id="src-more" aria-haspopup="true">More <svg><use href="#i-down"/></svg></button>
+          <div class="menu" id="src-menu" hidden><input type="search" placeholder="Search languages" aria-label="Search source languages"><ul></ul></div></div>
+      </div>
+      <button class="icon-btn" id="swap" title="Swap languages" aria-label="Swap languages"><svg><use href="#i-swap"/></svg></button>
+      <div class="side" id="tgt-side">
+        <div class="chips" id="tgt-chips"></div>
+        <div class="more"><button class="chip more-btn" id="tgt-more" aria-haspopup="true">More <svg><use href="#i-down"/></svg></button>
+          <div class="menu" id="tgt-menu" hidden><input type="search" placeholder="Search languages" aria-label="Search target languages"><ul></ul></div></div>
+      </div>
+    </div>
+
+    <div class="panels">
+      <div class="panel">
+        <textarea id="input" placeholder="Enter text" aria-label="Text to translate" maxlength="5000"></textarea>
+        <div class="panel-foot"><span class="muted"><span id="count">0</span> / 5000</span>
+          <button class="link" id="clear">Clear</button></div>
+      </div>
+      <div class="panel out">
+        <div id="output" class="output muted" aria-live="polite">Translation</div>
+        <div class="panel-foot"><span class="muted" id="meta"></span>
+          <span class="actions">
+            <button class="icon-btn" id="speak" title="Listen" aria-label="Listen" disabled><svg><use href="#i-play"/></svg></button>
+            <button class="icon-btn" id="copy" title="Copy" aria-label="Copy" disabled><svg><use href="#i-copy"/></svg></button>
+          </span></div>
+      </div>
+    </div>
+
+    <div id="alert" role="alert"></div>
+
+    <div class="card-foot">
+      <div class="examples"><span class="muted">Try:</span>
+        <button class="chip" data-text="Hello, how are you today?">Greeting</button>
+        <button class="chip" data-text="Excuse me, where is the nearest train station?">Directions</button>
+        <button class="chip" data-text="Thank you so much for your help.">Thanks</button>
+      </div>
+      <button class="primary" id="go">Translate <kbd>Ctrl&nbsp;&crarr;</kbd></button>
+    </div>
+  </section>
+
+  <section class="card history-card" id="history-card" hidden>
+    <div class="history-head"><h2>Recent translations</h2><button class="link" id="clear-history">Clear history</button></div>
+    <div class="history" id="history"></div>
+  </section>
+</main>
+
+<footer class="wrap foot">Powered by Google Translate, with MyMemory as a backup · Built with Python and Flask</footer>
+<script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
